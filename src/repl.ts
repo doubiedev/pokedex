@@ -1,4 +1,5 @@
 import { createInterface } from "node:readline";
+import { getCommands } from "./commands.js";
 
 const rl = createInterface({
     input: process.stdin,
@@ -7,15 +8,24 @@ const rl = createInterface({
 });
 
 export function startREPL() {
+    console.log("Welcome to the Pokedex!");
     rl.prompt();
     rl.on("line", (input) => {
         if (input === "") {
             rl.prompt();
             return;
-        }
-        const cleanedInput = cleanInput(input)
+        };
+        const cleanedInput = cleanInput(input);
+        const commands = getCommands()
+        const command = cleanedInput[0];
 
-        console.log(`Your command was: ${cleanedInput[0]}`)
+        if (commands[command] === undefined) {
+            console.log("Unknown command");
+        } else {
+            commands[command].callback(commands);
+        }
+
+        console.log("")
         rl.prompt()
     });
 }
