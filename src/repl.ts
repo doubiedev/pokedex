@@ -23,7 +23,7 @@ export async function startREPL(state: State) {
         }
 
         try {
-            await cmd.callback(state);
+            await cmd.callback(state, ...words);
         } catch (e) {
             console.log(e);
         }

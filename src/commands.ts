@@ -1,6 +1,7 @@
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
 import { commandMapForward, commandMapBack } from "./command_map.js";
+import { commandExplore } from "./command_explore.js";
 
 import type { CLICommand } from "./state.js";
 
@@ -25,6 +26,11 @@ export function getCommands(): Record<string, CLICommand> {
             name: "mapb",
             description: "Displays previous page of locations",
             callback: commandMapBack,
+        },
+        explore: {
+            name: "explore",
+            description: "Lists pokemon from specified location",
+            callback: commandExplore,
         },
     };
 }
